@@ -1,0 +1,127 @@
+
+/* Estructura general del administrador */
+
+.gp-layout-admin {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  background: #f3efea;
+  box-sizing: border-box;
+}
+
+/* Área principal */
+
+.gp-layout-principal {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* Contenido de los módulos */
+
+.gp-contenido-admin {
+  flex: 1;
+  width: 100%;
+  padding: 28px;
+  box-sizing: border-box;
+  animation: gpEntrada 0.35s ease;
+}
+
+/* Pie de página */
+
+.gp-footer-admin {
+  padding: 18px 24px;
+  background: #ffffff;
+  border-top: 3px solid #648d2d;
+  text-align: center;
+}
+
+.gp-footer-admin p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0c5048;
+}
+
+/* Animación de entrada */
+
+@keyframes gpEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Barra de desplazamiento */
+
+.gp-layout-admin ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.gp-layout-admin ::-webkit-scrollbar-thumb {
+  background: #2f8a7d;
+  border-radius: 10px;
+}
+
+.gp-layout-admin ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Adaptación para tabletas */
+
+@media (max-width: 1024px) {
+  .gp-contenido-admin {
+    padding: 20px;
+  }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 768px) {
+  .gp-contenido-admin {
+    padding: 15px;
+  }
+
+  .gp-layout-admin .gp-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    z-index: 200;
+  }
+
+  .gp-layout-admin .gp-sidebar-cerrado {
+    width: 0;
+    min-width: 0;
+    visibility: hidden;
+  }
+
+  .gp-layout-principal {
+    width: 100%;
+  }
+
+  .gp-footer-admin {
+    padding: 14px;
+  }
+
+  .gp-footer-admin p {
+    font-size: 10px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-contenido-admin {
+    animation: none;
+  }
+}

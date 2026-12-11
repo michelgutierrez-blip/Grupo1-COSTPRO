@@ -1,0 +1,304 @@
+
+/* =========================================
+   SIDEBAR DEL TRABAJADOR
+========================================= */
+
+.gt-sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    165deg,
+    #0c5048 0%,
+    #0c5048 70%,
+    #7b0016 100%
+  );
+  color: #ffffff;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.08);
+  transition: width 0.3s ease, min-width 0.3s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.gt-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gt-logo-icono {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2f8a7d;
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.gt-logo-texto h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gt-logo-texto p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #c6ded7;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PERFIL DEL TRABAJADOR
+========================================= */
+
+.gt-sidebar-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 25px 15px;
+  margin: 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gt-perfil-avatar {
+  width: 75px;
+  height: 75px;
+  min-width: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #2f8a7d,
+    #648d2d
+  );
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  font-size: 30px;
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.gt-perfil-datos {
+  width: 100%;
+  min-width: 0;
+}
+
+.gt-perfil-datos h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gt-perfil-datos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #d7eae3;
+}
+
+/* =========================================
+   MENÚ DE NAVEGACIÓN
+========================================= */
+
+.gt-sidebar-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 22px 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.gt-menu-titulo {
+  display: block;
+  margin: 0 10px 10px;
+  color: #b8d6cd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+}
+
+.gt-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-height: 48px;
+  box-sizing: border-box;
+  color: #e2eeea;
+  text-decoration: none;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.gt-menu-link i {
+  width: 22px;
+  min-width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.gt-menu-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.gt-menu-link.activo {
+  background: #7b0016;
+  border-left-color: #648d2d;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   PIE DE LA BARRA LATERAL
+========================================= */
+
+.gt-sidebar-footer {
+  padding: 18px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gt-btn-cerrar-sesion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  background: #7b0016;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease;
+}
+
+.gt-btn-cerrar-sesion:hover {
+  background: #a00025;
+}
+
+.gt-sidebar-footer p {
+  margin: 15px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: #d6c5c9;
+  white-space: nowrap;
+}
+
+/* =========================================
+   SIDEBAR CONTRAÍDO
+========================================= */
+
+.gt-sidebar-cerrado {
+  width: 80px;
+  min-width: 80px;
+}
+
+.gt-sidebar-cerrado .gt-sidebar-logo {
+  justify-content: center;
+  padding: 25px 10px;
+}
+
+.gt-sidebar-cerrado .gt-logo-texto,
+.gt-sidebar-cerrado .gt-perfil-datos,
+.gt-sidebar-cerrado .gt-menu-titulo,
+.gt-sidebar-cerrado .gt-menu-link span,
+.gt-sidebar-cerrado .gt-btn-cerrar-sesion span,
+.gt-sidebar-cerrado .gt-sidebar-footer p {
+  display: none;
+}
+
+.gt-sidebar-cerrado .gt-sidebar-perfil {
+  padding: 20px 0;
+  margin: 0 10px;
+}
+
+.gt-sidebar-cerrado .gt-perfil-avatar {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  font-size: 20px;
+}
+
+.gt-sidebar-cerrado .gt-sidebar-menu {
+  padding: 20px 10px;
+}
+
+.gt-sidebar-cerrado .gt-menu-link {
+  justify-content: center;
+  padding: 14px 0;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.gt-menu-link:focus-visible,
+.gt-btn-cerrar-sesion:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 768px) {
+  .gt-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    width: 265px;
+    min-width: 265px;
+  }
+
+  .gt-sidebar-cerrado {
+    width: 0;
+    min-width: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-sidebar,
+  .gt-menu-link,
+  .gt-btn-cerrar-sesion {
+    transition: none;
+  }
+}

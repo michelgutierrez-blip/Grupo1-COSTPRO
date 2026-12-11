@@ -1,0 +1,920 @@
+
+/* =========================================
+   DASHBOARD CLIENTE - GESTPRO
+========================================= */
+
+.gc-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* =========================================
+   SALUDO PERSONALIZADO
+========================================= */
+
+.gc-saludo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.gc-saludo h2 {
+  margin: 0 0 6px;
+  color: #0c5048;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.gc-saludo p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.gc-saludo-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #e5eee9;
+  color: #0c5048;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   BANNER COMERCIAL
+========================================= */
+
+.gc-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 340px;
+  padding: 45px 55px;
+  background: linear-gradient(
+    115deg,
+    #7b0016 0%,
+    #590c20 55%,
+    #0c5048 100%
+  );
+  color: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(123, 0, 22, 0.15);
+}
+
+.gc-banner-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  flex: 1;
+}
+
+.gc-banner-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.gc-banner-etiqueta i {
+  color: #c6df9b;
+}
+
+.gc-banner h1 {
+  margin: 20px 0;
+  font-size: clamp(32px, 4vw, 55px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: white;
+}
+
+.gc-banner h1 span {
+  color: #c6df9b;
+}
+
+.gc-banner p {
+  max-width: 500px;
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gc-btn-explorar {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 25px;
+  background: #f3efea;
+  color: #7b0016;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gc-btn-explorar:hover {
+  background: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   DECORACIÓN DEL BANNER
+========================================= */
+
+.gc-banner-decoracion {
+  position: relative;
+  width: 320px;
+  height: 280px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gc-banner-circulo {
+  width: 230px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+}
+
+.gc-banner-circulo i {
+  font-size: 115px;
+  color: #f3efea;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.2));
+}
+
+.gc-banner-flotante {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: gc-flotar 4s ease-in-out infinite;
+}
+
+.gc-flotante-uno {
+  top: 10px;
+  right: 10px;
+  background: #2f8a7d;
+}
+
+.gc-flotante-dos {
+  bottom: 10px;
+  right: 25px;
+  background: #648d2d;
+  animation-delay: 0.5s;
+}
+
+.gc-flotante-tres {
+  top: 60px;
+  left: 0;
+  background: #7b0016;
+  animation-delay: 1s;
+}
+
+@keyframes gc-flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================================
+   BENEFICIOS
+========================================= */
+
+.gc-beneficios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gc-beneficio {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: white;
+  border-radius: 17px;
+  border-bottom: 3px solid #648d2d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease;
+}
+
+.gc-beneficio:hover {
+  transform: translateY(-4px);
+}
+
+.gc-beneficio-icono {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: white;
+  font-size: 23px;
+}
+
+.gc-beneficio-icono.verde {
+  background: #0c5048;
+}
+
+.gc-beneficio-icono.vinotinto {
+  background: #7b0016;
+}
+
+.gc-beneficio-icono.oliva {
+  background: #648d2d;
+}
+
+.gc-beneficio h3 {
+  margin: 0 0 6px;
+  color: #0c5048;
+  font-size: 16px;
+}
+
+.gc-beneficio p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ENCABEZADOS DE SECCIONES
+========================================= */
+
+.gc-catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  scroll-margin-top: 110px;
+}
+
+.gc-seccion-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.gc-seccion-etiqueta {
+  color: #7b0016;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gc-seccion-encabezado h2 {
+  margin: 8px 0;
+  color: #0c5048;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.gc-seccion-encabezado p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.gc-btn-ver-todos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: transparent;
+  color: #7b0016;
+  border: 1px solid #7b0016;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gc-btn-ver-todos:hover:not(:disabled) {
+  background: #7b0016;
+  color: white;
+}
+
+.gc-btn-ver-todos:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.gc-buscador {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid #deded9;
+  border-radius: 13px;
+  transition: all 0.25s ease;
+}
+
+.gc-buscador:focus-within {
+  border-color: #2f8a7d;
+  box-shadow: 0 0 0 3px rgba(47, 138, 125, 0.12);
+}
+
+.gc-buscador > i {
+  color: #0c5048;
+  font-size: 20px;
+}
+
+.gc-buscador input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #333;
+  font-size: 15px;
+}
+
+.gc-buscador button {
+  background: transparent;
+  border: none;
+  color: #7b0016;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* =========================================
+   CATEGORÍAS
+========================================= */
+
+.gc-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gc-categoria {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: white;
+  color: #0c5048;
+  border: 1px solid #deded9;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gc-categoria:hover {
+  border-color: #0c5048;
+  background: #e8f3ef;
+}
+
+.gc-categoria.activa {
+  background: #0c5048;
+  color: white;
+  border-color: #0c5048;
+}
+
+/* =========================================
+   TARJETAS DE PRODUCTOS
+========================================= */
+
+.gc-productos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gc-producto {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e8e5df;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+}
+
+.gc-producto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.gc-producto-imagen {
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #e8f3ef,
+    #f3efea
+  );
+}
+
+.gc-producto-imagen > i {
+  color: #0c5048;
+  font-size: 65px;
+  opacity: 0.75;
+}
+
+.gc-producto-stock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gc-producto-stock.disponible {
+  background: #e0efd5;
+  color: #426b20;
+}
+
+.gc-producto-stock.agotado {
+  background: #fbe7eb;
+  color: #7b0016;
+}
+
+.gc-producto-contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.gc-producto-contenido h3 {
+  margin: 0;
+  color: #0c5048;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.gc-producto-contenido p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.gc-producto-unidad {
+  color: #648d2d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gc-producto-precio {
+  margin-top: auto;
+  padding-top: 5px;
+  color: #7b0016;
+  font-size: 25px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.gc-btn-agregar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  background: #0c5048;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gc-btn-agregar:hover:not(:disabled) {
+  background: #7b0016;
+}
+
+.gc-btn-agregar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   CATÁLOGO Y PEDIDOS VACÍOS
+========================================= */
+
+.gc-catalogo-vacio,
+.gc-pedidos-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  padding: 35px 20px;
+  background: white;
+  border: 2px dashed #d4e0d8;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.gc-vacio-icono {
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3ef;
+  color: #0c5048;
+  border-radius: 50%;
+  font-size: 36px;
+}
+
+.gc-catalogo-vacio h3,
+.gc-pedidos-vacio h3 {
+  margin: 5px 0 0;
+  color: #0c5048;
+  font-size: 20px;
+}
+
+.gc-catalogo-vacio p,
+.gc-pedidos-vacio p {
+  max-width: 400px;
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PEDIDOS RECIENTES
+========================================= */
+
+.gc-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px;
+  background: white;
+  border-radius: 20px;
+  border-top: 4px solid #7b0016;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.gc-pedidos-vacio {
+  background: #f8faf8;
+  border: 1px dashed #d4e0d8;
+}
+
+.gc-btn-comprar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 20px;
+  background: #0c5048;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gc-btn-comprar:hover {
+  background: #7b0016;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.gc-dashboard button:focus-visible {
+  outline: 3px solid #2f8a7d;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gc-dashboard *,
+  .gc-dashboard *::before,
+  .gc-dashboard *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .gc-productos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gc-banner {
+    padding: 35px;
+  }
+
+  .gc-banner-decoracion {
+    width: 270px;
+  }
+
+  .gc-beneficio {
+    padding: 17px;
+    gap: 12px;
+  }
+
+}
+
+@media (max-width: 950px) {
+
+  .gc-beneficios {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gc-productos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gc-banner-decoracion {
+    width: 220px;
+    height: 220px;
+  }
+
+  .gc-banner-circulo {
+    width: 170px;
+    height: 170px;
+  }
+
+  .gc-banner-circulo i {
+    font-size: 85px;
+  }
+
+  .gc-banner-flotante {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .gc-dashboard {
+    gap: 22px;
+  }
+
+  .gc-saludo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gc-saludo h2 {
+    font-size: 22px;
+  }
+
+  .gc-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    border-radius: 18px;
+  }
+
+  .gc-banner h1 {
+    font-size: 33px;
+  }
+
+  .gc-banner p {
+    font-size: 14px;
+  }
+
+  .gc-banner-decoracion {
+    align-self: center;
+    margin-top: 20px;
+  }
+
+  .gc-seccion-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .gc-seccion-encabezado h2 {
+    font-size: 23px;
+  }
+
+  .gc-pedidos {
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .gc-productos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gc-banner {
+    padding: 23px;
+  }
+
+  .gc-banner h1 {
+    font-size: 29px;
+  }
+
+  .gc-catalogo-vacio,
+  .gc-pedidos-vacio {
+    padding: 25px 15px;
+  }
+
+}
+
+
+/* =========================================
+   PEDIDOS RECIENTES
+========================================= */
+
+.gc-pedidos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.gc-pedido-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7e5;
+  border-left: 4px solid #0c5048;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.gc-pedido-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(12, 80, 72, 0.09);
+  border-left-color: #7b0016;
+}
+
+.gc-pedido-icono {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3ef;
+  color: #0c5048;
+  border-radius: 14px;
+  font-size: 23px;
+}
+
+.gc-pedido-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.gc-pedido-datos h3 {
+  margin: 0 0 7px;
+  color: #0c5048;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.gc-pedido-datos p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* =========================================
+   ESTADOS DE LOS PEDIDOS
+========================================= */
+
+.gc-pedido-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eeeeee;
+  color: #666666;
+}
+
+/* Pedido pendiente */
+
+.gc-pedido-estado.pendiente {
+  background: #fff3d9;
+  color: #946200;
+}
+
+/* Pedido aprobado */
+
+.gc-pedido-estado.aprobado {
+  background: #e3f1e9;
+  color: #0c5048;
+}
+
+/* Pedido rechazado */
+
+.gc-pedido-estado.rechazado {
+  background: #fbe8ec;
+  color: #7b0016;
+}
+
+/* Pedido cancelado */
+
+.gc-pedido-estado.cancelado {
+  background: #eeeeee;
+  color: #666666;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 600px) {
+  .gc-pedido-item {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .gc-pedido-icono {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    font-size: 19px;
+  }
+
+  .gc-pedido-datos h3 {
+    font-size: 15px;
+  }
+
+  .gc-pedido-datos p {
+    font-size: 12px;
+  }
+
+  .gc-pedido-estado {
+    margin-left: auto;
+    font-size: 12px;
+  }
+}
+

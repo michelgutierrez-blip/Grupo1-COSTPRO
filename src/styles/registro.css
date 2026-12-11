@@ -1,0 +1,181 @@
+
+/* CONTENEDOR PRINCIPAL */
+.registro-contenedor {
+  min-height: 100vh;
+  background: #f3efea;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.registro-contenedor * {
+  box-sizing: border-box;
+}
+
+/* TARJETA DEL REGISTRO */
+.formulario-registro {
+  width: 750px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ENCABEZADO */
+.registro-top {
+  background: linear-gradient(120deg, #0c5048, #7b0016);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.registro-top h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.registro-top p {
+  font-size: 18px;
+  margin: 10px 0 0;
+}
+
+/* CUERPO DEL FORMULARIO */
+.registro-body {
+  padding: 35px;
+}
+
+.registro-body h2 {
+  text-align: center;
+  color: #183e46;
+  font-size: 32px;
+  margin: 0 0 25px;
+}
+
+/* DISTRIBUCIÓN DE LOS CAMPOS */
+.registro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo-registro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-registro label {
+  color: #183e46;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ENTRADAS Y SELECTORES */
+.campo-registro input,
+.campo-registro select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-registro input:focus,
+.campo-registro select:focus {
+  border-color: #0c5048;
+  box-shadow: 0 0 0 3px rgba(12, 80, 72, 0.1);
+}
+
+/* CAMPOS DE ANCHO COMPLETO */
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+/* TÉRMINOS Y CONDICIONES */
+.registro-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+  font-size: 14px;
+  color: #444444;
+}
+
+.registro-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: #0c5048;
+  cursor: pointer;
+}
+
+/* BOTÓN DE REGISTRO */
+.btn-registrarse {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0c5048, #648d2d);
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-registrarse:hover {
+  opacity: 0.9;
+}
+
+.btn-registrarse:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ENLACE PARA INICIAR SESIÓN */
+.registro-links {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.registro-links a {
+  color: #0c5048;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.registro-links a:hover {
+  text-decoration: underline;
+}
+
+/* DISEÑO RESPONSIVO */
+@media (max-width: 600px) {
+  .registro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registro-body {
+    padding: 22px;
+  }
+
+  .registro-top h1 {
+    font-size: 38px;
+  }
+
+  .registro-body h2 {
+    font-size: 26px;
+  }
+
+  .registro-top p {
+    font-size: 15px;
+  }
+}

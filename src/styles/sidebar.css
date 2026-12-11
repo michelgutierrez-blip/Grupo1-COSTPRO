@@ -1,0 +1,218 @@
+
+/* Menú lateral de GestPro */
+
+.gp-sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    165deg,
+    #0c5048 0%,
+    #0c5048 65%,
+    #7b0016 100%
+  );
+  color: white;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.12);
+  transition: width 0.3s ease, min-width 0.3s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Logo */
+
+.gp-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gp-logo-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #7b0016;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.gp-logo-texto {
+  white-space: nowrap;
+}
+
+.gp-logo-texto h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.gp-logo-texto p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Contenedor del menú */
+
+.gp-sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #2f8a7d transparent;
+}
+
+.gp-menu-grupo {
+  margin-bottom: 18px;
+}
+
+.gp-menu-titulo {
+  display: block;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #b6d7cc;
+  white-space: nowrap;
+}
+
+/* Opciones del menú */
+
+.gp-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.gp-menu-link i {
+  width: 23px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* Efecto al pasar el cursor */
+
+.gp-menu-link:hover {
+  background: #2f8a7d;
+  color: white;
+  transform: translateX(3px);
+}
+
+/* Opción seleccionada */
+
+.gp-menu-link.activo {
+  background: #7b0016;
+  border-left: 4px solid #648d2d;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Parte inferior */
+
+.gp-sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gp-btn-salir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  background: #7b0016;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.gp-btn-salir:hover {
+  background: #648d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.gp-menu-link:focus-visible,
+.gp-btn-salir:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Menú contraído */
+
+.gp-sidebar-cerrado {
+  width: 80px;
+  min-width: 80px;
+}
+
+.gp-sidebar-cerrado .gp-logo-texto,
+.gp-sidebar-cerrado .gp-menu-titulo,
+.gp-sidebar-cerrado .gp-menu-link span,
+.gp-sidebar-cerrado .gp-btn-salir span {
+  display: none;
+}
+
+.gp-sidebar-cerrado .gp-sidebar-logo {
+  justify-content: center;
+  padding: 24px 8px;
+}
+
+.gp-sidebar-cerrado .gp-menu-link {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.gp-sidebar-cerrado .gp-menu-link:hover {
+  transform: none;
+}
+
+.gp-sidebar-cerrado .gp-menu-grupo {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-sidebar,
+  .gp-menu-link,
+  .gp-btn-salir {
+    transition: none;
+  }
+}

@@ -1,0 +1,505 @@
+
+/* Dashboard administrativo de GestPro */
+
+.gp-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Bienvenida */
+
+.gp-bienvenida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(115deg, #0c5048, #7b0016);
+  border-radius: 22px;
+  padding: 35px;
+  color: white;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(12, 80, 72, 0.18);
+}
+
+.gp-bienvenida-texto {
+  position: relative;
+  z-index: 1;
+}
+
+.gp-bienvenida-etiqueta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #c4e4db;
+}
+
+.gp-bienvenida h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 14px 0;
+  color: white;
+}
+
+.gp-bienvenida p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f3efea;
+}
+
+.gp-fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.gp-bienvenida-decoracion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 155px;
+  height: 155px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 22px rgba(255, 255, 255, 0.06),
+    0 0 0 44px rgba(255, 255, 255, 0.04);
+  font-size: 75px;
+  margin-right: 20px;
+}
+
+/* Títulos */
+
+.gp-resumen h2,
+.gp-panel h2 {
+  color: #0c5048;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+/* Tarjetas de indicadores */
+
+.gp-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gp-indicador {
+  position: relative;
+  padding: 22px;
+  border-radius: 18px;
+  color: white;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.gp-indicador:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.gp-indicador.verde {
+  background: #0c5048;
+}
+
+.gp-indicador.turquesa {
+  background: #2f8a7d;
+}
+
+.gp-indicador.vinotinto {
+  background: #7b0016;
+}
+
+.gp-indicador.oliva {
+  background: #648d2d;
+}
+
+.gp-indicador::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  right: -35px;
+  bottom: -45px;
+  pointer-events: none;
+}
+
+.gp-indicador-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.gp-indicador-superior span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gp-indicador-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 21px;
+}
+
+.gp-indicador h3 {
+  margin: 20px 0 8px;
+  font-size: 36px;
+  color: white;
+}
+
+.gp-indicador small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Paneles inferiores */
+
+.gp-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+
+.gp-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid #0c5048;
+}
+
+.gp-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gp-panel p {
+  color: #66736e;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+/* Accesos rápidos */
+
+.gp-accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gp-acceso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100px;
+  padding: 18px 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gp-acceso i {
+  font-size: 28px;
+}
+
+.gp-acceso.verde {
+  background: #e1efeb;
+  color: #0c5048;
+}
+
+.gp-acceso.turquesa {
+  background: #dff1ed;
+  color: #2f8a7d;
+}
+
+.gp-acceso.vinotinto {
+  background: #f7e4e8;
+  color: #7b0016;
+}
+
+.gp-acceso.oliva {
+  background: #edf2e2;
+  color: #648d2d;
+}
+
+.gp-acceso:not(:disabled):hover {
+  transform: translateY(-4px);
+  border-color: currentColor;
+}
+
+.gp-acceso:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* Alertas de inventario */
+
+.gp-panel-alertas {
+  border-top-color: #7b0016;
+}
+
+.gp-panel-alertas h2 {
+  color: #7b0016;
+}
+
+.gp-alertas-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 170px;
+  padding: 20px;
+  background: #fbf0f2;
+  border: 1px dashed #d8a7b0;
+  border-radius: 14px;
+  color: #7b0016;
+  text-align: center;
+  font-size: 14px;
+}
+
+.gp-alertas-vacio i {
+  font-size: 36px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 1200px) {
+  .gp-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .gp-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-bienvenida-decoracion {
+    width: 100px;
+    height: 100px;
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gp-bienvenida {
+    padding: 24px;
+  }
+
+  .gp-bienvenida-decoracion {
+    display: none;
+  }
+
+  .gp-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-panel {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-indicador,
+  .gp-acceso {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ALERTAS DE INVENTARIO
+======================================== */
+
+.gp-alertas-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gp-alertas-contador {
+  background: #7b0016;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Estado sin alertas */
+
+.gp-alertas-correcto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px 20px;
+  margin-top: 20px;
+  background: #e8f3ef;
+  border: 1px dashed #2f8a7d;
+  border-radius: 14px;
+  color: #0c5048;
+  text-align: center;
+}
+
+.gp-alertas-correcto i {
+  font-size: 42px;
+  color: #2f8a7d;
+}
+
+.gp-alertas-correcto strong {
+  font-size: 20px;
+}
+
+.gp-alertas-correcto span {
+  font-size: 14px;
+}
+
+/* Lista de alertas */
+
+.gp-alertas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Tarjeta de cada insumo */
+
+.gp-alerta-item {
+  background: #fbf0f2;
+  border: 1px solid #efd8dd;
+  border-left: 4px solid #7b0016;
+  border-radius: 12px;
+  padding: 15px;
+  transition: background 0.2s ease;
+}
+
+.gp-alerta-item:hover {
+  background: #f7e4e8;
+}
+
+.gp-alerta-informacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gp-alerta-icono {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: #7b0016;
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.gp-alerta-datos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.gp-alerta-datos strong {
+  color: #0c5048;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.gp-alerta-datos small {
+  color: #98616c;
+  font-size: 12px;
+}
+
+.gp-alerta-stock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  color: #7b0016;
+}
+
+.gp-alerta-stock strong {
+  font-size: 17px;
+}
+
+.gp-alerta-stock small {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Barra de nivel de stock */
+
+.gp-alerta-barra {
+  width: 100%;
+  height: 6px;
+  background: #ead9dc;
+  border-radius: 20px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.gp-alerta-progreso {
+  height: 100%;
+  background: #7b0016;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+
+  .gp-alerta-informacion {
+    flex-wrap: wrap;
+  }
+
+  .gp-alerta-stock {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .gp-alerta-item {
+    padding: 12px;
+  }
+
+}

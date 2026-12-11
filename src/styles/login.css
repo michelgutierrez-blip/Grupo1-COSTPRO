@@ -1,0 +1,212 @@
+
+/* CONTENEDOR GENERAL */
+
+.contenedor {
+  background: #f3efea;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor * {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR LOGIN */
+
+.contenedor .login {
+  width: 470px;
+  max-width: 100%;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, .15);
+}
+
+/* ENCABEZADO */
+
+.contenedor .login-top {
+  background: linear-gradient(
+    135deg,
+    #0c5048,
+    #7b0016
+  );
+  padding: 35px;
+  text-align: center;
+  color: white;
+}
+
+.contenedor .login-top img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+  margin-bottom: 15px;
+}
+
+.contenedor .login-top h1 {
+  font-size: 55px;
+  margin: 0 0 8px;
+}
+
+.contenedor .login-top p {
+  font-size: 20px;
+  opacity: .9;
+  margin: 0;
+}
+
+/* FORMULARIO */
+
+.contenedor .login-body {
+  padding: 35px;
+}
+
+.contenedor .login-body h2 {
+  text-align: center;
+  font-size: 42px;
+  color: #0c5048;
+  margin: 0 0 30px;
+}
+
+.contenedor .login-body label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #133d47;
+}
+
+.contenedor .input-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #d5d5d5;
+  padding: 16px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.contenedor .input-box i {
+  color: #6c7a89;
+  font-size: 22px;
+}
+
+.contenedor .input-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  font-size: 18px;
+  background: transparent;
+  color: #333;
+}
+
+.contenedor .input-box:focus-within {
+  border-color: #0c5048;
+}
+
+/* OPCIONES */
+
+.contenedor .opciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.contenedor .opciones label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.contenedor .opciones input {
+  accent-color: #0c5048;
+}
+
+.contenedor .opciones a {
+  color: #7b0016;
+  text-decoration: none;
+}
+
+/* BOTÓN */
+
+.contenedor .btn-login {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #0c5048,
+    #648d2d
+  );
+  transition: .3s;
+}
+
+.contenedor .btn-login:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.contenedor .btn-login:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* CREAR CUENTA */
+
+.contenedor .registro {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.contenedor .registro p {
+  color: #555;
+  font-size: 16px;
+  margin: 0;
+}
+
+.contenedor .registro a {
+  color: #0c5048;
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.contenedor .registro a:hover {
+  color: #7b0016;
+  text-decoration: underline;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 480px) {
+  .contenedor .login-top {
+    padding: 25px;
+  }
+
+  .contenedor .login-top h1 {
+    font-size: 42px;
+  }
+
+  .contenedor .login-body {
+    padding: 25px;
+  }
+
+  .contenedor .login-body h2 {
+    font-size: 32px;
+  }
+}

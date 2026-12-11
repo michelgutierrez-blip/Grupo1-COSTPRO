@@ -1,0 +1,177 @@
+
+/* Barra superior de GestPro */
+
+.gp-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 16px 28px;
+  background: linear-gradient(
+    110deg,
+    #0c5048 0%,
+    #0c5048 35%,
+    #7b0016 100%
+  );
+  color: white;
+  border-bottom: 4px solid #648d2d;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Distribución */
+
+.gp-navbar-izquierda,
+.gp-navbar-derecha {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Botones */
+
+.gp-btn-menu,
+.gp-notificaciones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gp-btn-menu:hover,
+.gp-notificaciones:not(:disabled):hover {
+  background: #648d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gp-notificaciones:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.gp-btn-menu:focus-visible,
+.gp-notificaciones:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Título de la página */
+
+.gp-navbar-titulo h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: white;
+}
+
+.gp-navbar-titulo p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Separador */
+
+.gp-navbar-separador {
+  width: 1px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Perfil del usuario */
+
+.gp-perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gp-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #648d2d,
+    #2f8a7d
+  );
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.gp-perfil-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gp-perfil-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.gp-perfil-rol {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+  .gp-navbar {
+    padding: 14px 16px;
+  }
+
+  .gp-navbar-izquierda,
+  .gp-navbar-derecha {
+    gap: 10px;
+  }
+
+  .gp-navbar-titulo h2 {
+    font-size: 17px;
+  }
+
+  .gp-perfil-info {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gp-navbar-titulo p,
+  .gp-navbar-separador {
+    display: none;
+  }
+
+  .gp-btn-menu,
+  .gp-notificaciones {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .gp-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+}

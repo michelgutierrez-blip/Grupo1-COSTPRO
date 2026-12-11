@@ -1,0 +1,810 @@
+
+/* =========================================
+   DASHBOARD DEL TRABAJADOR
+========================================= */
+
+.gt-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   BANNER DE BIENVENIDA
+========================================= */
+
+.gt-bienvenida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px;
+  min-height: 220px;
+  background: linear-gradient(
+    120deg,
+    #7b0016 0%,
+    #920b27 65%,
+    #0c5048 150%
+  );
+  border-radius: 22px;
+  color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(123, 0, 22, 0.15);
+}
+
+.gt-bienvenida-contenido {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.gt-bienvenida-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.gt-bienvenida h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.gt-bienvenida p {
+  max-width: 600px;
+  margin: 0;
+  color: #f5dce1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.gt-fecha-actual {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+/* =========================================
+   ILUSTRACIÓN DEL BANNER
+========================================= */
+
+.gt-bienvenida-ilustracion {
+  position: relative;
+  width: 210px;
+  min-width: 210px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gt-ilustracion-circulo {
+  width: 155px;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.gt-ilustracion-circulo i {
+  font-size: 95px;
+  color: #f3efea;
+  transform: rotate(-10deg);
+  filter: drop-shadow(
+    0 8px 10px rgba(0, 0, 0, 0.15)
+  );
+}
+
+.gt-ilustracion-reloj {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c5048;
+  border: 4px solid #f3efea;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 35px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   RESUMEN DE ACTIVIDADES
+========================================= */
+
+.gt-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gt-seccion-titulo h2 {
+  margin: 0 0 6px;
+  color: #0c5048;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.gt-seccion-titulo p {
+  margin: 0;
+  color: #777777;
+  font-size: 14px;
+}
+
+.gt-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gt-indicador {
+  position: relative;
+  padding: 23px;
+  background: #ffffff;
+  border-radius: 17px;
+  border: 1px solid #eae5df;
+  border-bottom: 4px solid var(--gt-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gt-indicador:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.gt-indicador.verde {
+  --gt-color: #0c5048;
+  --gt-fondo: #e8f3ef;
+}
+
+.gt-indicador.vinotinto {
+  --gt-color: #7b0016;
+  --gt-fondo: #f9e9ed;
+}
+
+.gt-indicador.oliva {
+  --gt-color: #648d2d;
+  --gt-fondo: #edf2e4;
+}
+
+.gt-indicador-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gt-indicador-icono {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gt-fondo);
+  color: var(--gt-color);
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.gt-indicador-etiqueta {
+  padding: 6px 9px;
+  background: #f3efea;
+  border-radius: 20px;
+  color: #777777;
+  font-size: 10px;
+}
+
+.gt-indicador h3 {
+  margin: 20px 0 8px;
+  color: var(--gt-color);
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.gt-indicador h4 {
+  margin: 0 0 7px;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gt-indicador p {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+/* =========================================
+   PANELES GENERALES
+========================================= */
+
+.gt-panel {
+  background: #ffffff;
+  padding: 26px;
+  border: 1px solid #eae5df;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.gt-panel-horario {
+  border-top: 4px solid #0c5048;
+}
+
+.gt-panel-pedidos {
+  border-top: 4px solid #7b0016;
+}
+
+.gt-panel-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.gt-panel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gt-panel-icono {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3ef;
+  color: #0c5048;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.gt-panel-pedidos .gt-panel-icono {
+  background: #f9e9ed;
+  color: #7b0016;
+}
+
+.gt-panel-titulo h2 {
+  margin: 0 0 5px;
+  color: #0c5048;
+  font-size: 21px;
+}
+
+.gt-panel-titulo p {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+}
+
+/* =========================================
+   BOTÓN HOY
+========================================= */
+
+.gt-btn-hoy {
+  padding: 10px 22px;
+  background: #e8f3ef;
+  color: #0c5048;
+  border: 1px solid #c8ded5;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gt-btn-hoy:hover {
+  background: #0c5048;
+  color: #ffffff;
+}
+
+/* =========================================
+   NAVEGACIÓN DEL CALENDARIO
+========================================= */
+
+.gt-calendario-navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.gt-calendario-navegacion h3 {
+  margin: 0;
+  color: #0c5048;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+
+.gt-calendario-navegacion button {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3efea;
+  color: #0c5048;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gt-calendario-navegacion button:hover {
+  background: #0c5048;
+  color: #ffffff;
+}
+
+/* =========================================
+   CALENDARIO SEMANAL
+========================================= */
+
+.gt-calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gt-calendario-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 115px;
+  padding: 15px 5px;
+  background: #f3efea;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  color: #0c5048;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gt-calendario-dia span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gt-calendario-dia strong {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.gt-calendario-dia small {
+  font-size: 11px;
+  color: #888888;
+}
+
+.gt-calendario-dia:hover {
+  background: #e8f3ef;
+  border-color: #2f8a7d;
+}
+
+.gt-calendario-dia.dia-actual {
+  border-color: #648d2d;
+}
+
+.gt-calendario-dia.seleccionado {
+  background: #7b0016;
+  color: #ffffff;
+  border-color: #7b0016;
+  box-shadow: 0 5px 12px rgba(123, 0, 22, 0.18);
+}
+
+.gt-calendario-dia.seleccionado small {
+  color: #f2c9d2;
+}
+
+/* =========================================
+   DETALLE DE LA JORNADA
+========================================= */
+
+.gt-jornada {
+  margin-top: 25px;
+  padding-top: 23px;
+  border-top: 1px solid #eae5df;
+}
+
+.gt-jornada-titulo h3 {
+  margin: 0 0 6px;
+  color: #0c5048;
+  font-size: 18px;
+}
+
+.gt-jornada-titulo p {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.gt-jornada-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.gt-jornada-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.gt-jornada-tarjeta.entrada {
+  background: #e8f3ef;
+  color: #0c5048;
+}
+
+.gt-jornada-tarjeta.salida {
+  background: #f9e9ed;
+  color: #7b0016;
+}
+
+.gt-jornada-icono {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.gt-jornada-tarjeta.entrada .gt-jornada-icono {
+  background: #0c5048;
+}
+
+.gt-jornada-tarjeta.salida .gt-jornada-icono {
+  background: #7b0016;
+}
+
+.gt-jornada-tarjeta span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gt-jornada-tarjeta h3 {
+  margin: 8px 0;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.gt-jornada-tarjeta small {
+  font-size: 11px;
+  color: #777777;
+}
+
+/* =========================================
+   AVISO DE HORARIOS
+========================================= */
+
+.gt-horario-aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f3efea;
+  border-left: 4px solid #648d2d;
+  border-radius: 9px;
+}
+
+.gt-horario-aviso i {
+  color: #648d2d;
+  font-size: 18px;
+}
+
+.gt-horario-aviso p {
+  margin: 0;
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PEDIDOS PENDIENTES
+========================================= */
+
+.gt-btn-ver-pedidos {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  background: #7b0016;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gt-btn-ver-pedidos:disabled {
+  background: #eae5df;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+.gt-pedidos-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px 20px;
+  background: #faf8f5;
+  border: 2px dashed #e1d8d1;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.gt-pedidos-icono {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9e9ed;
+  color: #7b0016;
+  border-radius: 50%;
+  font-size: 34px;
+}
+
+.gt-pedidos-vacio h3 {
+  margin: 4px 0 0;
+  color: #0c5048;
+  font-size: 19px;
+}
+
+.gt-pedidos-vacio p {
+  max-width: 400px;
+  margin: 0;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gt-pedidos-vacio span {
+  padding: 7px 13px;
+  background: #f3efea;
+  color: #777777;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* =========================================
+   MÓDULO DE PRODUCCIÓN
+========================================= */
+
+.gt-produccion {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: linear-gradient(
+    120deg,
+    #e8efdf,
+    #f4f7ef
+  );
+  border: 1px solid #d6e2c8;
+  border-left: 5px solid #648d2d;
+  border-radius: 17px;
+}
+
+.gt-produccion-icono {
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #648d2d;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 30px;
+}
+
+.gt-produccion-contenido {
+  flex: 1;
+}
+
+.gt-produccion-contenido h2 {
+  margin: 0 0 8px;
+  color: #0c5048;
+  font-size: 20px;
+}
+
+.gt-produccion-contenido p {
+  margin: 0;
+  color: #66725b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gt-produccion-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: #ffffff;
+  border: 1px solid #d6e2c8;
+  border-radius: 20px;
+  color: #648d2d;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.gt-dashboard button:focus-visible {
+  outline: 3px solid #2f8a7d;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .gt-indicadores {
+    gap: 14px;
+  }
+
+  .gt-indicador {
+    padding: 18px;
+  }
+
+  .gt-jornada-tarjeta {
+    padding: 17px;
+    gap: 12px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .gt-bienvenida {
+    padding: 28px;
+  }
+
+  .gt-bienvenida-ilustracion {
+    width: 145px;
+    min-width: 145px;
+  }
+
+  .gt-ilustracion-circulo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .gt-ilustracion-circulo i {
+    font-size: 70px;
+  }
+
+  .gt-ilustracion-reloj {
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+  }
+
+  .gt-calendario-semana {
+    gap: 6px;
+  }
+
+  .gt-jornada-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-produccion {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .gt-dashboard {
+    gap: 20px;
+  }
+
+  .gt-bienvenida {
+    padding: 25px;
+  }
+
+  .gt-bienvenida-ilustracion {
+    display: none;
+  }
+
+  .gt-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-panel {
+    padding: 18px;
+  }
+
+  .gt-calendario-dia {
+    min-height: 85px;
+    gap: 7px;
+    padding: 10px 2px;
+    border-radius: 9px;
+  }
+
+  .gt-calendario-dia span {
+    font-size: 10px;
+  }
+
+  .gt-calendario-dia strong {
+    font-size: 19px;
+  }
+
+  .gt-calendario-dia small {
+    font-size: 9px;
+  }
+
+  .gt-panel-titulo h2 {
+    font-size: 18px;
+  }
+
+  .gt-calendario-navegacion h3 {
+    font-size: 15px;
+  }
+
+  .gt-produccion {
+    padding: 20px;
+  }
+
+  .gt-produccion-contenido {
+    min-width: 150px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gt-dashboard * {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,207 @@
+
+/* =========================================
+   LAYOUT DEL CLIENTE - GESTPRO
+========================================= */
+
+.gc-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3efea;
+}
+
+.gc-contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 35px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FOOTER COMERCIAL
+========================================= */
+
+.gc-footer {
+  background: linear-gradient(
+    120deg,
+    #0c5048 65%,
+    #7b0016 100%
+  );
+  color: white;
+  border-top: 5px solid #648d2d;
+  margin-top: 30px;
+}
+
+.gc-footer-contenido {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 45px 35px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 35px;
+}
+
+/* =========================================
+   MARCA GESTPRO
+========================================= */
+
+.gc-footer-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.gc-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gc-footer-logo i {
+  font-size: 32px;
+  color: #ffffff;
+}
+
+.gc-footer-logo h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+}
+
+.gc-footer-marca p {
+  margin: 0;
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================
+   SECCIONES DEL FOOTER
+========================================= */
+
+.gc-footer-seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.gc-footer-seccion h3 {
+  position: relative;
+  margin: 0 0 10px;
+  padding-bottom: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+}
+
+.gc-footer-seccion h3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 3px;
+  background: #a9ce70;
+  border-radius: 5px;
+}
+
+.gc-footer-seccion a,
+.gc-footer-seccion span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.gc-footer-seccion a:hover {
+  color: white;
+  transform: translateX(5px);
+}
+
+.gc-footer-seccion span i {
+  width: 20px;
+  text-align: center;
+  color: #a9ce70;
+  font-size: 16px;
+}
+
+/* =========================================
+   PARTE INFERIOR
+========================================= */
+
+.gc-footer-inferior {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px 35px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.gc-footer-inferior p,
+.gc-footer-inferior span {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.gc-footer-inferior span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gc-footer-inferior i {
+  color: #f3efea;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .gc-contenido {
+    padding: 25px;
+  }
+
+  .gc-footer-contenido {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .gc-contenido {
+    padding: 18px 15px;
+  }
+
+  .gc-footer-contenido {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+    gap: 30px;
+  }
+
+  .gc-footer-marca p {
+    max-width: 100%;
+  }
+
+  .gc-footer-inferior {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 15px;
+  }
+
+}
